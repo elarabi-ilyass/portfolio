@@ -45,6 +45,27 @@ const TestimonialCard = () => {
     ]
   };
 
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      role: "Marketing Director, TechStart",
+      quote: "Working with you was a game-changer for our web presence. The attention to detail and creative solutions delivered exactly what we needed to stand out in a competitive market.",
+      image: Bilale // Replace with actual image
+    },
+    {
+      name: "Michael Chen",
+      role: "Founder, GreenEats",
+      quote: "The mobile app you developed exceeded our expectations. Your team's technical expertise and commitment to deadlines made the entire process seamless and stress-free.",
+      image: Bilale // Replace with actual image
+    },
+    {
+      name: "Amina Diallo",
+      role: "CEO, AfriDesign",
+      quote: "Your UI/UX designs transformed our customer engagement metrics. The intuitive interfaces you created helped increase our conversion rates by 40% in just three months.",
+      image: Bilale // Replace with actual image
+    }
+  ];
+
   const cardVariants = {
     offscreen: {
       y: 50,
@@ -83,16 +104,16 @@ const TestimonialCard = () => {
         variants={titleVariants}
       >
         <motion.h3 className="text-sm sm:text-base font-medium text-[#8c8c91] mb-2 tracking-wider uppercase">
-          Testimonials
+          Client Testimonials
         </motion.h3>
         <motion.h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          What clients say!
+          What Our Clients Say
         </motion.h1>
       </motion.div>
 
       <div className="relative max-w-7xl mx-auto">
         <Slider ref={sliderRef} {...settings}>
-          {[1, 2, 3].map((item, index) => (
+          {testimonials.map((testimonial, index) => (
             <motion.div 
               key={index}
               className="px-4 py-6"
@@ -101,7 +122,7 @@ const TestimonialCard = () => {
               viewport={{ once: true, amount: 0.2 }}
               variants={cardVariants}
             >
-              <div className="bg-transparent p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <div className="bg-white p-8 rounded-xl shadow-lg h-full flex flex-col hover:shadow-xl transition-shadow duration-300">
                 <div className="flex items-center mb-6">
                   <motion.div 
                     className="w-16 h-16 rounded-full overflow-hidden border-4 border-gray-100"
@@ -109,8 +130,8 @@ const TestimonialCard = () => {
                     transition={{ type: "spring", stiffness: 400, damping: 10 }}
                   >
                     <img 
-                      src={Bilale} 
-                      alt="Client" 
+                      src={testimonial.image} 
+                      alt={testimonial.name} 
                       className="w-full h-full object-cover"
                     />
                   </motion.div>
@@ -120,27 +141,27 @@ const TestimonialCard = () => {
                       whileHover={{ x: 5 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     >
-                      Liana Marie
+                      {testimonial.name}
                     </motion.h2>
                     <motion.h3 
-                      className="text-sm sm:text-base font-medium text-[#8c8c91] mb-2 tracking-wider "
+                      className="text-sm sm:text-base font-medium text-[#8c8c91] mb-2 tracking-wider"
                       whileHover={{ x: 5 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     >
-                      CEO Founder
+                      {testimonial.role}
                     </motion.h3>
                   </div>
                 </div>
                 <motion.p 
-                  className="text-gray-600 mb-6 flex-grow"
+                  className="text-gray-600 mb-6 flex-grow italic"
                   whileHover={{ scale: 1.01 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
-                  "What clients say! What clients say! What clients say! What clients say! What clients say! What clients say! What clients say! What clients say! What clients say!"
+                  "{testimonial.quote}"
                 </motion.p>
                 <div className="flex justify-end">
                   <motion.div 
-                    className="w-8 h-8 text-[#e6eaee]"
+                    className="w-8 h-8 text-indigo-600"
                     whileHover={{ rotate: 360 }}
                     transition={{ duration: 0.6 }}
                   >
@@ -156,7 +177,7 @@ const TestimonialCard = () => {
 
         <div className="flex justify-center mt-8 space-x-4">
           <motion.button
-            className="px-2 py-2 bg-black text-white rounded-full shadow-md hover:bg-[#e6eaee] focus:outline-none   focus:ring-offset-2"
+            className="px-2 py-2 bg-black text-white rounded-full shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
             onClick={() => sliderRef.current.slickPrev()}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -165,7 +186,7 @@ const TestimonialCard = () => {
             <ChevronRight className='rotate-180'/>
           </motion.button>
           <motion.button
-            className="px-2  py-2  rounded-full bg-black text-white  shadow-md hover:bg-[#e6eaee] focus:outline-none   focus:ring-offset-2"
+            className="px-2 py-2 rounded-full bg-black text-white shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
             onClick={() => sliderRef.current.slickNext()}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}

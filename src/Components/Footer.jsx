@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaHeart } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaInstagram, FaHeart } from 'react-icons/fa';
 
 const Footer = () => {
   // Animation variants
@@ -59,7 +59,7 @@ const Footer = () => {
             variants={itemVariants}
           >
             <motion.a 
-              href="https://github.com" 
+              href="https://github.com/elarabi-ilyass?tab=repositories" 
               target="_blank" 
               rel="noopener noreferrer"
               whileHover={{ y: -3, scale: 1.1 }}
@@ -69,7 +69,7 @@ const Footer = () => {
               <FaGithub className="h-6 w-6" />
             </motion.a>
             <motion.a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/in/el-arabi-ilyass-854726277/" 
               target="_blank" 
               rel="noopener noreferrer"
               whileHover={{ y: -3, scale: 1.1 }}
@@ -79,14 +79,14 @@ const Footer = () => {
               <FaLinkedin className="h-6 w-6" />
             </motion.a>
             <motion.a 
-              href="https://twitter.com" 
+              href="https://www.instagram.com/ilyassselarabi/" 
               target="_blank" 
               rel="noopener noreferrer"
               whileHover={{ y: -3, scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               className=" transition-colors"
             >
-              <FaTwitter className="h-6 w-6" />
+              <FaInstagram className="h-6 w-6" />
             </motion.a>
           </motion.div>
 

@@ -75,10 +75,10 @@ const AboutSection = () => {
 
   // Social links data
   const socialLinks = [
-    { name: "Facebook", icon: facebookIcon, url: "#" },
-    { name: "Twitter", icon: instagramIcon, url: "#" },
-    { name: "LinkedIn", icon: linkedinIcon, url: "#" },
-    { name: "GitHub", icon: githubIcon, url: "#" }
+    { name: "Facebook", icon: facebookIcon, url: "https://www.facebook.com/share/19QSP1QB8r/" },
+    { name: "Twitter", icon: instagramIcon, url: "https://www.instagram.com/ilyassselarabi/" },
+    { name: "LinkedIn", icon: linkedinIcon, url: "https://www.linkedin.com/in/el-arabi-ilyass-854726277/" },
+    { name: "GitHub", icon: githubIcon, url: "https://github.com/elarabi-ilyass?tab=repositories" }
   ];
 
   const handleButtonClick = (e) => {
